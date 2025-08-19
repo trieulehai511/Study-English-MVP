@@ -1,0 +1,44 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { Repository } from 'typeorm';
+import { User } from './user.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CreateUserDTO } from './dto/createUser.dto';
+
+@Injectable()
+export class UserService {
+    constructor(@InjectRepository(User) private userRepo: Repository<User>){}
+    
+    create(requestBody: CreateUserDTO){
+        const user = this.userRepo.create(requestBody);
+        return this.userRepo.save(user);
+    }
+
+    findAll(){
+        return this.userRepo.find();
+    }
+
+    findById(id: number){
+        return this.userRepo.findOneBy({id});
+    }
+
+    async update(id: number, requestBody:any){
+        let user = await this.findById(id);
+
+        if(!user){
+            throw new NotFoundException("Nguoi dung khong ton tai");
+
+        }
+        const updatedUser = { ...user, ...requestBody };
+        return this.userRepo.save(updatedUser); 
+    }
+
+    async delete(id: number){
+        let user = await this.findById(id);
+
+        if(!user){
+            throw new NotFoundException("Nguoi dung khong ton tai");
+
+        }
+        return this.userRepo.remove(user);
+    }
+}
