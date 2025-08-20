@@ -3,7 +3,10 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { User } from './user/user.entity';
+import { User } from './user/entities/user.entity';
+import { TeacherModule } from './teacher/teacher.module';
+import { AuthModule } from './auth/auth.module';
+import { TeacherProfile } from './user/entities/teacher-profile.entity';
 
 @Module({
   imports: [
@@ -14,10 +17,12 @@ import { User } from './user/user.entity';
       username: 'root',
       password: 'root',
       database: 'study_mvp_db',
-      entities: [User],
+      entities: [User,TeacherProfile],
       synchronize: true,
     }),
-    UserModule],
+    UserModule,
+    TeacherModule,
+    AuthModule],
   controllers: [AppController],
   providers: [AppService],
 })

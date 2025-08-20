@@ -1,8 +1,10 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { Body, ClassSerializerInterceptor, Controller, Delete, Get, Param, Post, Put, UseInterceptors } from '@nestjs/common';
 import { UserService } from './user.service';
 import { CreateUserDTO } from './dto/createUser.dto';
 
+
 @Controller('user')
+@UseInterceptors(ClassSerializerInterceptor)
 export class UserController {
     constructor(private userService: UserService) {
         
@@ -30,7 +32,7 @@ export class UserController {
 
     @Delete('/:id')
     deleteUser(@Param('id') id: number){
-         return this.userService.delete(id);
+        return this.userService.delete(id);
     }
 
 }
